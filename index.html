@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three working programs you can try now</title>
+<meta name="description" content="3D maps from Excel, a maintenance tracker in Excel, and a 3D print shop. Open them with your own data before you pay for anything.">
+<link rel="icon" href="excel-map/icons/icon-192.png">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("print-order/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("print-order/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --ink: #17232b; --quiet: #4c5b65; --ground: #eef2f4; --paper: #fff; --line: #cfd8dd; --mark: #a94a18; --mark-dark: #86390f; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1.0625rem/1.55 "Hanken Grotesk", "Segoe UI", sans-serif; color: var(--ink); background: var(--ground); }
+h1, h2 { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.5rem); line-height: 1.08; max-width: 15em; }
+h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem); line-height: 1.15; }
+p { color: var(--quiet); max-width: 62ch; text-wrap: pretty; }
+main, footer { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.top { padding: clamp(40px, 7vw, 88px) 0 clamp(28px, 4vw, 48px); }
+.top p { margin-top: 16px; font-size: 1.1875rem; }
+video, .shot { display: block; width: 100%; height: auto; border-radius: 12px; background: #d9e2e7; }
+.first { display: grid; gap: 28px; }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 48px; }
+.others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; margin-top: clamp(64px, 9vw, 112px); }
+.others section { display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; }
+.shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); }
+.links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 14px; }
+a { color: var(--mark-dark); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 8px; background: var(--mark); color: #fff; font-weight: 650; text-decoration: none; }
+.go:hover { background: var(--mark-dark); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+footer { margin-top: clamp(64px, 9vw, 112px); padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+@media (max-width: 760px) { .about, .others { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Three working programs you can try now</h1>
+    <p>Each one started from a real request. Open it with your own data, then decide.</p>
+  </header>
+
+  <section class="first" aria-labelledby="tallmap">
+    <video src="media/tallmap-video.mp4" poster="media/tallmap.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="Tallmap in use: an Excel file becomes a 3D map, then the view flies down to New York and drives across Brooklyn Bridge"></video>
+    <div class="about">
+      <h2 id="tallmap">Tallmap: 3D maps from your Excel file</h2>
+      <div>
+        <p>Every row becomes a bar or a bubble on a real map, on your own computer. It does the work of 3D Maps, which Microsoft switched off in Excel in December 2026, and it opens the tours in your old workbooks.</p>
+        <p class="links"><a class="go" href="excel-map/">Open Tallmap</a> <a href="media/us-airports-map.html">See a map sent as one web page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="others">
+    <section aria-labelledby="bms">
+      <img class="shot" src="media/bms-maintenance.jpg" width="1200" height="750" alt="Dashboard of the workbook with overdue services, open faults and a list of work to do first" loading="lazy">
+      <h2 id="bms">BMS maintenance tracker</h2>
+      <p>An Excel workbook without macros. Add a service date, and the next due date, the status and the 12-month plan update by themselves. Pick a fault and its job card is ready to print.</p>
+      <p class="links"><a class="go" href="bms-maintenance/BMS-Maintenance-Tracker-TRIAL.xlsx" download>Download the trial</a> <a href="bms-maintenance/BMS-Maintenance-Tracker-preview.pdf">See the pages (PDF)</a></p>
+    </section>
+    <section aria-labelledby="shop">
+      <img class="shot" src="media/print-order.jpg" width="1200" height="750" alt="Order page of the shop with a photo turned into a 3D model, size, material, color and the price in rupees" loading="lazy">
+      <h2 id="shop">3D print shop</h2>
+      <p>Customers upload a photo or a sketch, see it as a 3D print, and order at a fixed price. The owner page runs the orders and gives you the file for the printer.</p>
+      <p class="links"><a class="go" href="print-order/">Open the shop</a> <a href="print-order/admin.html">Open the owner page</a></p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Built with AI tools and checked with automatic tests. Map data: OpenStreetMap contributors and Overture Maps Foundation. Sample airports: OurAirports, public domain.</p>
+</footer>
+<script>
+  // The video starts by itself only for people who have not asked for less motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('video').play().catch(() => {});
+</script>
+</body>
+</html>

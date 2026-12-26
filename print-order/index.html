@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-IN" data-backend="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Custom 3D prints from your photo or sketch</title>
+  <meta name="description" content="Send a photo or a sketch, see it as a 3D print at once, and order it at a fixed price.">
+  <meta name="theme-color" content="#1c2622">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/shop.js"></script>
+<link rel="modulepreload" href="js/shop.js">
+<link rel="modulepreload" href="js/E4G23P64.js">
+<link rel="modulepreload" href="js/7XWHB3ZZ.js">
+<link rel="modulepreload" href="js/CGCWAHZ4.js">
+<link rel="modulepreload" href="js/IXHYOZNX.js">
+<link rel="modulepreload" href="js/2WCQIYNR.js">
+<link rel="modulepreload" href="js/WAW3LAZX.js">
+<link rel="modulepreload" href="js/NJAA26PQ.js">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <div class="demo-bar" id="demo-bar" hidden>
+    <p>Demo with sample prices</p>
+    <a href="admin.html">Shop owner page</a>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" id="brand" href="#home">Custom 3D Prints</a>
+    <nav aria-label="Page sections" id="home-nav">
+      <ul class="links">
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#materials">Materials</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Order steps" id="steps-nav" hidden>
+      <ol class="steps">
+        <li><a href="#home"><span>1</span>Picture</a></li>
+        <li><a href="#options"><span>2</span>Options</a></li>
+        <li><a href="#details"><span>3</span>Address</a></li>
+        <li><a href="#review"><span>4</span>Review</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <p class="boot-note" id="boot-note">This page needs JavaScript and a web server. If you opened the file directly, run “node server.mjs” in its folder and go to http://localhost:4173</p>
+
+  <main id="main" tabindex="-1">
+    <p class="page-problem" id="page-problem" role="alert"></p>
+
+    <section class="step" id="step-home">
+      <form class="start" id="picture-form" novalidate>
+        <div class="start-intro">
+          <h1 tabindex="-1"><span>Your sketch,</span> <span>printed in 3D.</span></h1>
+          <p class="lead">Add a drawing, a logo or a photo. See it as a 3D print right away, choose size and material, and order at a fixed price.</p>
+          <p class="start-price" id="start-price"></p>
+        </div>
+
+        <div class="mat stage" id="mat" data-state="example">
+          <div class="stage-view">
+            <img class="stage-poster" id="stage-poster" src="img/elephant-print.webp" width="640" height="500" alt="An orange elephant, printed from the pencil drawing beside it" fetchpriority="high">
+            <div class="stage-3d" id="stage-3d"></div>
+            <figure class="stage-paper"><img id="stage-paper" src="img/elephant.webp" width="640" height="500" alt="Pencil drawing of an elephant"></figure>
+            <p class="stage-note" id="stage-note" role="status"></p>
+          </div>
+          <div class="shape-controls" id="shape-controls" hidden>
+            <fieldset class="segments">
+              <legend class="vh">How to turn the picture into a print</legend>
+              <label><input type="radio" name="mode" value="cutout"><span>Cut-out shape</span></label>
+              <label><input type="radio" name="mode" value="relief"><span>Photo plaque</span></label>
+            </fieldset>
+            <label class="detail" for="detail"><span>Simple</span><input id="detail" type="range" min="0" max="1" step="0.1" aria-label="Detail, from simple to fine"><span>Fine</span></label>
+            <p class="stage-caption">This is a first look. We design the final model, and you approve it before we print.</p>
+          </div>
+          <ul class="photos" id="photos" aria-label="Your pictures"></ul>
+          <div class="mat-controls">
+            <div class="mat-buttons">
+              <input class="vh" type="file" id="file-input" multiple aria-describedby="file-help file-problems"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+              <label class="button button-mat" for="file-input" id="file-label">Choose a picture</label>
+              <input class="vh camera" type="file" id="camera-input" accept="image/*" capture="environment" aria-describedby="file-help file-problems">
+              <label class="button button-mat-quiet camera" for="camera-input">Take a photo</label>
+            </div>
+            <p id="file-help"><span class="mouse-only">Or drop it here. </span>JPG, PNG, WebP or HEIC, up to 10 MB.</p>
+          </div>
+        </div>
+        <div class="problems" id="file-problems" role="alert"></div>
+
+        <div class="start-next">
+          <div class="tries" id="tries">
+            <p id="tries-label">No picture at hand? Try one of ours:</p>
+            <div class="try-buttons" role="group" aria-labelledby="tries-label">
+              <button type="button" data-example="elephant"><img src="img/elephant.webp" alt="" width="640" height="500"><span>Sketch</span></button>
+              <button type="button" data-example="name"><img src="img/name.webp" alt="" width="640" height="500"><span>Name</span></button>
+              <button type="button" data-example="dog"><img src="img/dog-small.webp" alt="" width="200" height="200"><span>Photo</span></button>
+            </div>
+          </div>
+          <div class="after-picture" id="after-picture" hidden>
+            <div class="field">
+              <label for="description">Anything we should know? <small>optional</small></label>
+              <textarea id="description" rows="3" maxlength="1000" placeholder="For example: with a hole for a key ring" aria-describedby="description-error"></textarea>
+              <p class="error" id="description-error"></p>
+            </div>
+            <div class="actions actions-sticky">
+              <p class="running-total"><span>10 cm in PLA</span> <strong id="from-price"></strong></p>
+              <button class="button button-primary" type="submit">Choose size and material</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <section class="band" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="after">
+          <li><h3>Send your picture</h3><p>A pencil sketch, a logo or a photo from your phone is enough. You see a first look in 3D at once.</p></li>
+          <li><h3>Approve the design</h3><p>We make the final 3D model and send you a private link. Say yes, or tell us what to change.</p></li>
+          <li><h3>Get your print</h3><p>We print it in the material and colour you chose, clean it and send it to your address.</p></li>
+        </ol>
+      </section>
+
+      <section class="band" aria-labelledby="examples">
+        <div class="band-head">
+          <h2 id="examples">Examples</h2>
+          <p>3D views that this page made from the pictures beside them. Open one, change it, order one like it.</p>
+        </div>
+        <ul class="examples" id="example-list"></ul>
+      </section>
+
+      <section class="band" aria-labelledby="prices">
+        <div class="band-head">
+          <h2 id="prices">Fixed prices</h2>
+          <p id="fees"></p>
+        </div>
+        <div class="price-table" id="price-table"></div>
+      </section>
+
+      <section class="band" aria-labelledby="materials">
+        <div class="band-head">
+          <h2 id="materials">Which material?</h2>
+          <p>Not sure? Take PLA. It is right for most gifts, models and signs.</p>
+        </div>
+        <div class="guide" id="guide"></div>
+      </section>
+
+      <section class="band" aria-labelledby="questions">
+        <h2 id="questions">Questions</h2>
+        <div class="questions" id="question-list"></div>
+      </section>
+
+      <section class="band contact" aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <div id="contact-body"></div>
+      </section>
+    </section>
+
+    <section class="step" id="step-options" hidden>
+      <form class="with-aside" id="options-form" novalidate>
+        <h1 tabindex="-1">Size and material</h1>
+        <aside class="aside" aria-label="3D view and price">
+          <figure class="preview">
+            <div class="mat mat-preview"><div class="preview-3d" id="preview-3d"></div><p class="preview-size" id="preview-size" aria-hidden="true"></p></div>
+            <figcaption id="preview-caption">Shown at true scale next to a coffee mug. Drag to turn.</figcaption>
+          </figure>
+          <div id="options-ticket" aria-live="polite" aria-atomic="true"></div>
+        </aside>
+        <div class="choices">
+          <fieldset aria-describedby="size-note">
+            <legend>Size <small>longest side of the print</small></legend>
+            <div class="size-options" id="size-options"></div>
+            <p class="note" id="size-note" role="status"></p>
+          </fieldset>
+          <fieldset aria-describedby="material-note">
+            <legend>Material</legend>
+            <div class="material-options" id="material-options"></div>
+            <p class="note" id="material-note" role="status"></p>
+          </fieldset>
+          <fieldset aria-describedby="colour-note">
+            <legend>Colour</legend>
+            <div class="colour-options" id="colour-options"></div>
+            <p class="note" id="colour-note" role="status"></p>
+          </fieldset>
+          <div class="field quantity-field">
+            <label for="quantity">Quantity</label>
+            <div class="stepper">
+              <button type="button" id="quantity-less" aria-label="One less">&minus;</button>
+              <input id="quantity" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="quantity-note quantity-error">
+              <button type="button" id="quantity-more" aria-label="One more">+</button>
+            </div>
+            <p class="hint" id="quantity-note"></p>
+            <p class="error" id="quantity-error" role="alert"></p>
+          </div>
+        </div>
+        <div class="actions actions-sticky">
+          <p class="running-total"><span>Total</span> <strong data-total></strong></p>
+          <a class="button button-quiet" href="#home">Back</a>
+          <button class="button button-primary" type="submit">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="step" id="step-details" hidden>
+      <form class="with-aside" id="details-form" novalidate>
+        <h1 tabindex="-1">Where do we send it?</h1>
+        <aside class="aside" aria-label="Price"><div id="details-ticket"></div></aside>
+        <div class="choices">
+          <div class="fields">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number <small>for the courier</small></label>
+              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-error">
+              <p class="error" id="phone-error"></p>
+            </div>
+            <div class="field wide">
+              <label for="email">Email</label>
+              <input id="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <div class="field wide">
+              <label for="street">Address <small>house or flat number, building, street</small></label>
+              <input id="street" type="text" autocomplete="street-address" maxlength="160" required aria-describedby="street-error">
+              <p class="error" id="street-error"></p>
+            </div>
+            <div class="field">
+              <label for="pin">PIN code</label>
+              <input id="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="7" required aria-describedby="pin-error pin-hint">
+              <p class="error" id="pin-error"></p>
+              <p class="hint" id="pin-hint" role="status"></p>
+            </div>
+            <div class="field">
+              <label for="city">Town or city</label>
+              <input id="city" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="city-error">
+              <p class="error" id="city-error"></p>
+            </div>
+            <div class="field wide">
+              <label for="state">State</label>
+              <select id="state" autocomplete="address-level1" required aria-describedby="state-error"></select>
+              <p class="error" id="state-error"></p>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="button button-quiet" href="#options">Back</a>
+          <button class="button button-primary" type="submit">Check the order</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="step" id="step-review" hidden>
+      <form class="with-aside" id="review-form" novalidate>
+        <h1 tabindex="-1">Check your order</h1>
+        <aside class="aside" aria-label="3D view and price">
+          <figure class="preview" id="review-preview">
+            <div class="mat mat-preview"><div class="preview-3d" id="review-3d"></div></div>
+            <figcaption>A first look. We design the final model and you approve it.</figcaption>
+          </figure>
+          <div id="review-ticket"></div>
+        </aside>
+        <div class="choices">
+          <fieldset id="payment-choice">
+            <legend>How do you want to pay?</legend>
+            <div class="material-options" id="payment-options"></div>
+            <p class="error" id="payment-error" role="alert"></p>
+          </fieldset>
+          <div class="choices" id="review-body"></div>
+        </div>
+        <div class="actions">
+          <p class="notice" id="review-notice" role="alert"></p>
+          <a class="button button-quiet" href="#details">Back</a>
+          <button class="button button-primary" type="submit" id="place-order">Place the order</button>
+          <p class="hint" id="place-status" role="status">Nothing is printed before you approve the design.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-note"></p>
+  </footer>
+</body>
+</html>

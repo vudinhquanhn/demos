@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IN" data-backend="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Shop owner page</title>
+  <meta name="theme-color" content="#1c2622">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/admin.js"></script>
+<link rel="modulepreload" href="js/admin.js">
+<link rel="modulepreload" href="js/356Y7T6C.js">
+<link rel="modulepreload" href="js/E4G23P64.js">
+<link rel="modulepreload" href="js/7XWHB3ZZ.js">
+<link rel="modulepreload" href="js/IXHYOZNX.js">
+<link rel="modulepreload" href="js/V6H2GGV2.js">
+<link rel="modulepreload" href="js/A7TLKJUA.js">
+<link rel="modulepreload" href="js/WAW3LAZX.js">
+<link rel="modulepreload" href="js/NJAA26PQ.js">
+</head>
+<body class="admin">
+  <a class="skip" href="#main">Skip to the content</a>
+  <div class="demo-bar" id="demo-bar" hidden>
+    <p>Demo with sample prices</p>
+    <a href="index.html">Customer page</a>
+  </div>
+
+  <header class="site-header">
+    <p class="brand">Shop owner</p>
+    <nav aria-label="Owner pages" id="owner-nav" hidden>
+      <ul class="tabs">
+        <li><a href="#orders" id="tab-orders">Orders</a></li>
+        <li><a href="#prices" id="tab-prices">Prices</a></li>
+        <li><a href="#settings" id="tab-settings">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <p class="boot-note" id="boot-note">This page needs JavaScript and a web server. If you opened the file directly, run “node server.mjs” in its folder and go to http://localhost:4173/admin.html</p>
+
+  <main id="main" tabindex="-1">
+    <p class="demo-note" id="demo-note" hidden>This demo has no server, so everything is saved only in this browser. The server that comes with it saves orders for all visitors, sends emails and asks you to sign in here.</p>
+    <p class="demo-note" id="mail-note" hidden>No mail account is set, so emails are not sent. They are saved in the folder data/outbox. <a href="#settings">Set the mail account</a></p>
+    <p class="page-problem" id="page-problem" role="alert"></p>
+    <div id="view"></div>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <form method="dialog" class="actions">
+      <button class="button button-quiet" value="no" autofocus>Cancel</button>
+      <button class="button button-danger" value="yes" id="confirm-yes"></button>
+    </form>
+  </dialog>
+</body>
+</html>
